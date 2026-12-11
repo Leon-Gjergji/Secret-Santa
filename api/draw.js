@@ -1,4 +1,4 @@
-import { redis, NAMES, KEY } from './_lib.js';
+import { db, safe, NAMES, KEY } from './_lib.js';
 
 const SCRIPT = `
 local giver = ARGV[1]
@@ -22,12 +22,12 @@ redis.call('HSET', KEYS[1], giver, pick)
 return {pick, '0'}
 `;
 
-export default async function handler(req, res) {
+export default safe(async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const name = req.body?.name;
   if (!NAMES.includes(name)) return res.status(400).json({ error: 'Emër i panjohur' });
   const r = Math.min(Math.random(), 0.999999);
-  const [receiver, already] = await redis.eval(SCRIPT, [KEY], [name, String(r), ...NAMES]);
+  const [receiver, already] = await db().eval(SCRIPT, [KEY], [name, String(r), ...NAMES]);
   if (!receiver) return res.status(409).json({ error: 'Nuk ka më emra' });
   res.json({ receiver, already: already === '1' });
-}
+});

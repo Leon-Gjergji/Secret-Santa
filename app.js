@@ -114,7 +114,8 @@ async function draw() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: me })
     });
-    data = await res.json();
+    const text = await res.text();
+    try { data = JSON.parse(text); } catch { throw new Error('Serveri ktheu gabim (' + res.status + ')'); }
     if (!res.ok) throw new Error(data.error);
   } catch (e) {
     $('err').textContent = 'Diçka shkoi keq: ' + (e.message || 'provo përsëri');
@@ -183,7 +184,8 @@ async function admin(action) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ code: adminCode, action })
   });
-  const data = await res.json();
+  let data;
+  try { data = await res.json(); } catch { throw new Error('Serveri ktheu gabim (' + res.status + ')'); }
   if (!res.ok) throw new Error(data.error);
   return data;
 }
