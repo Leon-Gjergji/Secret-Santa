@@ -1,0 +1,8 @@
+{
+  "name": "secret-santa-5b",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@upstash/redis": "^1.34.0"
+  }
+}

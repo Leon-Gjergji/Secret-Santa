@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Secret Santa 5B</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <canvas id="conf"></canvas>
+
+  <div class="lights"><div class="bulbs" id="bulbs"></div></div>
+  <div class="orns" id="orns"></div>
+
+  <header>
+    <h1>Secret Santa <span>5B</span></h1>
+    <p>Shkolla Austriake · Secili i dhuron dikujt një bluzë me meme nga më të çmendurat. Zgjidh emrin, tërhiq një emër dhe mbaje sekret!</p>
+    <div class="count">
+      <div><b id="cd-d">–</b><small>ditë</small></div>
+      <div><b id="cd-h">–</b><small>orë</small></div>
+      <div><b id="cd-m">–</b><small>minuta</small></div>
+      <div><b id="cd-s">–</b><small>sekonda</small></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tree">
+      <svg viewBox="0 0 400 470">
+        <rect x="180" y="400" width="40" height="50" fill="#5a3416"/>
+        <polygon points="200,60 90,190 140,190 60,290 120,290 30,410 370,410 280,290 340,290 260,190 310,190" fill="#0f5a36"/>
+        <polygon points="200,60 90,190 140,190 60,290 120,290 30,410 200,410" fill="#0b4a2c"/>
+        <path d="M120 175 Q200 215 285 170 M95 275 Q210 320 315 270 M60 390 Q200 440 345 385" stroke="#ffcf4a" stroke-width="5" fill="none" opacity=".85"/>
+        <g id="tlights"></g>
+        <rect x="70" y="420" width="70" height="44" rx="4" fill="#ffcf4a"/><rect x="100" y="420" width="10" height="44" fill="#b5182e"/>
+        <rect x="250" y="425" width="80" height="40" rx="4" fill="#fff8f0"/><rect x="284" y="425" width="12" height="40" fill="#0f5a36"/>
+        <g class="star" id="star"><polygon points="200,22 210,44 234,46 216,62 222,86 200,74 178,86 184,62 166,46 190,44" fill="#ffcf4a" stroke="#fff3c0" stroke-width="2"/></g>
+      </svg>
+    </div>
+
+    <section class="card">
+      <h2>Kujt i bën dhuratë?</h2>
+      <p class="step">1. Zgjidh emrin tënd</p>
+      <div class="names" id="names"></div>
+      <p class="step">2. Tërhiq një emër rastësisht</p>
+      <button class="go" id="go" disabled>Zgjidh emrin tënd fillimisht</button>
+      <div class="reelwrap" id="reelwrap"><div class="reel" id="reel"></div></div>
+      <div class="result" id="result">
+        <p id="restext"></p>
+        <div class="who" id="who"></div>
+        <p>Gjeji një bluzë me meme të çmendur. Mos ia thuaj askujt!</p>
+        <button class="again" id="again">Fshih dhe kthehu</button>
+      </div>
+      <p class="err" id="err"></p>
+    </section>
+  </main>
+
+  <footer>Gëzuar Krishtlindjet dhe Vitin e Ri, 5B!</footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="box">
+      <button class="x" id="close" aria-label="Mbyll">×</button>
+      <h2>Kush i bën dhuratë kujt</h2>
+      <div id="login">
+        <input id="code" type="password" placeholder="Kodi i organizatorit" autocomplete="off">
+        <button class="gold" id="enter">Hyr</button>
+      </div>
+      <div class="pairs" id="pairs"></div>
+      <button class="reset" id="reset" hidden>Fshi të gjitha tërheqjet</button>
+      <p class="msg" id="msg"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
